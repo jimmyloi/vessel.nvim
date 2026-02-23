@@ -27,10 +27,13 @@ end
 
 --- Find next available buffer
 ---@param bufnr integer Buffer to replace
+---@param allowed_types table? Map of allowed buffer types (defaults to normal buffers only)
 ---@return integer?
-function M.find_repl_buf(bufnr)
+function M.find_repl_buf(bufnr, allowed_types)
+	allowed_types = allowed_types or { [""] = true }
 	for _, b in pairs(vim.fn.getbufinfo()) do
-		if b.bufnr ~= bufnr and b.listed == 1 and vim.fn.getbufvar(b.bufnr, "&buftype") == "" then
+		local buftype = vim.fn.getbufvar(b.bufnr, "&buftype")
+		if b.bufnr ~= bufnr and b.listed == 1 and allowed_types[buftype] then
 			return b.bufnr
 		end
 	end

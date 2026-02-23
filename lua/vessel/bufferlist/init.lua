@@ -570,7 +570,13 @@ function Bufferlist:_action_delete(map, cmd, force)
 		end
 	end
 
-	local repl = util.find_repl_buf(bufnr)
+	-- Create a set of allowed buffer types for finding replacement buffer
+	local allowed_types = {}
+	for _, buftype in ipairs(self.config.buffers.show_buffer_types) do
+		allowed_types[buftype] = true
+	end
+
+	local repl = util.find_repl_buf(bufnr, allowed_types)
 	if not repl then
 		if bufpath == "" then
 			logger.info("can't delete last buffer")
@@ -738,9 +744,16 @@ function Bufferlist:_get_buffers()
 		pinpos[nr] = i
 	end
 
+	-- Create a set of allowed buffer types for faster lookup
+	local allowed_types = {}
+	for _, buftype in ipairs(self.config.buffers.show_buffer_types) do
+		allowed_types[buftype] = true
+	end
+
 	local buffers = {}
 	for _, b in pairs(vim.fn.getbufinfo()) do
-		if vim.fn.getbufvar(b.bufnr, "&buftype") ~= "" then
+		local buftype = vim.fn.getbufvar(b.bufnr, "&buftype")
+		if not allowed_types[buftype] then
 			if pinpos[b.bufnr] then
 				table.remove(PINNED, pinpos[b.bufnr])
 			end
