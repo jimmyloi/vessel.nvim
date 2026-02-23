@@ -798,9 +798,30 @@ end
 ---Used just after the windows opens up
 ---@param map table
 function Bufferlist:_set_cursor(map)
+	-- If focus_second_buffer is enabled and there are more than 1 buffer, focus on second
+	if self.config.buffers.focus_second_buffer then
+		-- Count actual buffers (not separators or directories) in the map
+		local buffer_count = 0
+		local second_buffer_line = nil
+		for line, entry in pairs(map or {}) do
+			if type(entry) == "table" and entry.nr then
+				buffer_count = buffer_count + 1
+				if buffer_count == 2 then
+					second_buffer_line = line
+					break
+				end
+			end
+		end
+		
+		if second_buffer_line then
+			vim.fn.cursor(second_buffer_line, 1)
+			return
+		end
+	end
+	
 	vim.fn.cursor(1, 1)
 	for line, buffer in pairs(map or {}) do
-		if buffer.path == self.context.bufpath then
+		if type(buffer) == "table" and buffer.path == self.context.bufpath then
 			vim.fn.cursor(line, 1)
 			break
 		end

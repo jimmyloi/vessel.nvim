@@ -189,6 +189,7 @@ return {
 		pin_separator = "─",
 		group_separator = "─",
 		show_buffer_types = { "" }, -- empty string means normal buffers only
+		focus_second_buffer = false, -- auto-focus on second buffer when there are more than 1
 		sort_buffers = {
 			sorters.buffers.by_path,
 			sorters.buffers.by_basename,

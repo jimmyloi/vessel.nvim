@@ -213,6 +213,7 @@ return {
 	["buffers.group_separator"] = typeof("string"),
 	["buffers.formatter_spacing"] = typeof("string"),
 	["buffers.show_buffer_types"] = listof("string", false),
+	["buffers.focus_second_buffer"] = typeof("boolean"),
 	["buffers.sort_buffers"] = listof("function", false),
 	["buffers.sort_directories"] = typeof("function"),
 	["buffers.directories_first"] = typeof("boolean"),
