@@ -30,7 +30,7 @@ function M.validate_partial(config, ignore_unknown)
 			local s_key = schema_key == "" and key or table.concat({ schema_key, key }, ".")
 			M.validate_option(s_key, val, ignore_unknown)
 			-- stop if validation on the current value is done by a function
-			if type(val) == "table" and type(schema[s_key][1]) ~= "function" then
+			if type(val) == "table" and schema[s_key] and type(schema[s_key][1]) ~= "function" then
 				_validate_partial(s_key, val)
 			end
 		end
